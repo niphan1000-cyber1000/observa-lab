@@ -1,0 +1,11 @@
+﻿groups:
+  - name: lab_alerts
+    rules:
+      - alert: NodeExporterDown
+        expr: up{job="node_exporter"} == 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "node_exporter is DOWN"
+          description: "Target node_exporter:9100 unreachable for > 10s."

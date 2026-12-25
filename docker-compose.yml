@@ -1,0 +1,53 @@
+﻿services:
+  prometheus:
+    image: prom/prometheus:latest # แทนที่ด้วย tag/digest ที่ยืนยันแล้วก่อน push
+    container_name: lab-prometheus
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+    restart: unless-stopped
+
+  node_exporter:
+    image: prom/node-exporter:latest # แทนที่ด้วย tag/digest ที่ยืนยันแล้วก่อน push
+    container_name: lab-node-exporter
+    ports:
+      - "127.0.0.1:9100:9100"
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:latest # แทนที่ด้วย tag/digest ที่ยืนยันแล้วก่อน push
+    container_name: lab-alertmanager
+    volumes:
+      - ./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+    ports:
+      - "127.0.0.1:9093:9093"
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest # แทนที่ด้วย tag/digest ที่ยืนยันแล้วก่อน push
+    container_name: lab-grafana
+    env_file:
+      - .env
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GF_SECURITY_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_SECURITY_ADMIN_PASSWORD}
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      - prometheus
+      - alertmanager
+    restart: unless-stopped
+
+  dummy-app:
+    image: hashicorp/http-echo:latest # แทนที่ด้วย tag/digest ที่ยืนยันแล้วก่อน push
+    container_name: lab-dummy-app
+    command: ["-text=ok"]
+    ports:
+      - "127.0.0.1:8080:5678"
+    restart: unless-stopped
