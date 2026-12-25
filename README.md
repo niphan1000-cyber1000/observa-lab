@@ -15,10 +15,10 @@ Local Docker Compose observability lab using Prometheus, Node Exporter, Alertman
 3. Review the incident timeline and lower-bound MTTR (`4m 59s` alert-to-restore) in [POSTMORTEM.md](POSTMORTEM.md).
 
 ## Evidence
-- Alertmanager firing state:
+- Prometheus Alerts (`NodeExporterDown` firing):
+
+  ![Prometheus Alerts Firing](docs/screenshots/prometheus-alerts-firing.png)
+
+- Alertmanager (`NodeExporterDown` critical alert):
 
   ![Alertmanager Firing](docs/screenshots/alertmanager-firing.png)
-
-- Grafana / Node Exporter capture:
-
-  ![Grafana Node Exporter](docs/screenshots/grafana-node-exporter.png)

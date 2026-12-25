@@ -10,6 +10,6 @@
 - **MTTR:** Time from alert to restore: 4m 59s (lower bound; actual total outage from failure injection is longer)
 - **Root Cause:** Simulated container stop in local Docker Compose lab (`observa-lab`).
 - **Evidence:**
+  - `docs/screenshots/prometheus-alerts-firing.png`
   - `docs/screenshots/alertmanager-firing.png`
-  - `docs/screenshots/grafana-node-exporter.png`
-- **Action Items:** Pin verified image tags before pushing, keep `.env` out of Git, and capture Grafana + Alertmanager evidence in `docs/screenshots/`.
+- **Action Items:** Pin verified image tags before pushing, keep `.env` out of Git, and keep Prometheus + Alertmanager evidence in `docs/screenshots/`.
